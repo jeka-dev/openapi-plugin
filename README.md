@@ -12,13 +12,15 @@ This plugin is a lightweight wrapper for [openapi-generator-cli](https://openapi
 - Automatic setup of OpenAPI generation as a project source generator.
 
 Resources:
-  - Command-line documentation: `jeka openapi: --doc` or `jeka -cp=dev.jeka:openapi-plugin:0.11.8-1 openapi: --doc`.
+  - Command-line documentation: `jeka openapi: --doc` or `jeka -cp=dev.jeka:openapi-plugin:0.11.38-0 openapi: --doc`.
   - Source code: [Visit here](jeka-src/dev/jeka/plugins/openapi/OpenapiKBean.java).
   - OpenAPI: [Visit here](https://www.openapis.org/).
   - OpenAPI Generator: [Visit here](https://openapi-generator.tech/docs/usage).
   - OpenAPI Generator documentation: [Visit here](https://openapi-generator.tech/docs/usage/#generate).
 
 ## Configuration
+
+This plugin requires JeKa 0.11.38 or greater. Tested with JeKa 0.11.71.
 
 You can append openapi source generator to your working project, just declaring properties in your *jeka.properties* file, 
 following the below example:
@@ -79,7 +81,7 @@ jeka openapi: helpCli
 
 Display openapi 'generate' help:
 ```shell
-jeka openapi: helpGenarate
+jeka openapi: helpGenerate
 ```
 
 Display list of available generators:
@@ -101,11 +103,11 @@ String SPEC_URL = "https://petstore.swagger.io/v2/swagger.json";
 
 // Create a source generator
 
-JkOpenapiSourceGenerator openapiGen () {
-    JkOpenapiSourceGenerator sourceGenerator = JkOpenapiSourceGenerator.of("spring", SPEC_URL);
+JkOpenApiSourceGenerator openapiGen () {
+    JkOpenApiSourceGenerator sourceGenerator = JkOpenApiSourceGenerator.of("spring", SPEC_URL);
     sourceGenerator.openapiCmd
             .addApiAndModelPackage("com.mycompany")
-            .add(JkOpenapiCmdBuilder.MODEL_NAME_PREFIX, "Rest")
+            .add(JkOpenapiGenerateBuilder.MODEL_NAME_PREFIX, "Rest")
             .addAdditionalProperties("useSpringBoot3", "true")
             .add("--language-specific-primitives=Pet")
             .addImportMapping("Pet", "com.yourpackage.models.Pet")
