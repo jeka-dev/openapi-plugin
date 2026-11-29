@@ -18,9 +18,10 @@ class Custom extends KBean {
 
     @JkPostInit
     private void postInit(BaseKBean baseKBean) {
-        JkJekaVersionRanges.setCompatibilityRange(baseKBean.getManifest(),
+        // getManifest() returns a new manifest at each call: the range must be added by a customizer to reach the jar.
+        baseKBean.manifestCustomizers.append(JkJekaVersionRanges.manifestCustomizer(
                 "0.11.38",
-                "https://raw.githubusercontent.com/jeka-dev/openapi-plugin/master/breaking_versions.txt");
+                "https://raw.githubusercontent.com/jeka-dev/openapi-plugin/master/breaking_versions.txt"));
         baseKBean.setVersionSupplier(JkGit.of()::getJkVersionFromTag);
     }
 
