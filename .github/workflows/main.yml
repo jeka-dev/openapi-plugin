@@ -17,9 +17,10 @@ jobs:
     - run: git fetch --prune --unshallow --tags
     - name: Build and publish
       env:
+        JEKA_RUN_SLOW_TEST: true
         JEKA_CENTRAL_PORTAL_USERNAME: ${{ secrets.CENTRAL_PORTAL_USERNAME }}
         JEKA_CENTRAL_PORTAL_PASSWORD: ${{ secrets.CENTRAL_PORTAL_PASSWORD }}
         JEKA_CENTRAL_PORTAL_SIGN_KEY: ${{ secrets.GPG_SECRET_KEY}}
         JEKA_CENTRAL_PORTAL_SIGN_KEY_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
       run: |
-        ./jeka -cp=dev.jeka:centralportal-plugin base: pack centralportal: publish --stacktrace --inspect -v
+        ./jeka -cp=dev.jeka:centralportal-plugin base: test pack centralportal: publish --stacktrace --inspect -v

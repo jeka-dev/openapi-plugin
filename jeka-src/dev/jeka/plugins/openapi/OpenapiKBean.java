@@ -67,25 +67,36 @@ public class OpenapiKBean extends KBean {
     @JkDoc("Runs all defined generators")
     public void generate() {
         JkProject project = load(ProjectKBean.class).project;
-        gen.cmdLine.getKeys().forEach(key -> gen(project, key, gen.cmdLine.get(key)));
-        gen.config.getKeys().forEach(key -> gen(project, key, gen.config.get(key).toCmdLine()));
+        Path generatedSourceDir = this.getOutputDir().resolve("generated-sources/java/openapi");
+        sourceGenerators().forEach(generator -> generator.generate(project, generatedSourceDir));
     }
 
     @JkPostInit
     private void postInit(ProjectKBean projectKBean) {
         if (configureProject) {
-            for (String key : gen.cmdLine.getKeys()) {
-                JkLog.verbose("Register openApi generator command line %s", key);
-                String cmdLine = gen.cmdLine.get(key);
-                projectKBean.project.compilation.addSourceGenerator(new CmdLineSourceGenerator(key, cliVersion, cmdLine));
-            }
-            for (String key : gen.config.getKeys()) {
-                JkLog.verbose("Register openApi generator config %s", key);
-                Config config = gen.config.get(key);
-                projectKBean.project.compilation.addSourceGenerator(new CmdLineSourceGenerator(key, cliVersion,
-                        config.toCmdLine()));
-            }
+            sourceGenerators().forEach(projectKBean.project.compilation::addSourceGenerator);
         }
+    }
+
+    // Tests are generated only if asked for: 'generateTest' for a config, '--global-property' for a command line.
+    private List<CmdLineSourceGenerator> sourceGenerators() {
+        boolean someGenerateTests = gen.cmdLine.getKeys().stream()
+                        .anyMatch(key -> CmdLineSourceGenerator.requestsTests(gen.cmdLine.get(key)))
+                || gen.config.getKeys().stream().anyMatch(key -> gen.config.get(key).generateTest);
+        List<CmdLineSourceGenerator> result = new LinkedList<>();
+        for (String key : gen.cmdLine.getKeys()) {
+            JkLog.verbose("OpenApi generator command line %s", key);
+            String cmdLine = gen.cmdLine.get(key);
+            result.add(new CmdLineSourceGenerator(key, cliVersion, cmdLine,
+                    CmdLineSourceGenerator.requestsTests(cmdLine), !someGenerateTests));
+        }
+        for (String key : gen.config.getKeys()) {
+            JkLog.verbose("OpenApi generator config %s", key);
+            Config config = gen.config.get(key);
+            result.add(new CmdLineSourceGenerator(key, cliVersion, config.toCmdLine(), config.generateTest,
+                    !someGenerateTests));
+        }
+        return result;
     }
 
     @JkDoc
@@ -99,11 +110,6 @@ public class OpenapiKBean extends KBean {
         @JkSuggest({"0", "1", "2"})
         public final JkMultiValue<Config> config = JkMultiValue.of(Config.class);
 
-    }
-
-    private void gen(JkProject project, String key, String cmdLine) {
-        new CmdLineSourceGenerator(key, cliVersion, cmdLine).generate(project,
-                this.getOutputDir().resolve("generated-sources/java/openapi"));
     }
 
     private int exec(String cmdLine, boolean printOutPut) {
@@ -164,6 +170,8 @@ public class OpenapiKBean extends KBean {
         @JkDoc("Package into generate invoker, api and model")
         public String generationPackage;
 
+        @JkDoc("If true, the generator also writes its tests. They are compiled with the main sources, " +
+                "so they need the test libraries in the compile dependencies.")
         public boolean generateTest;
 
         @JkDoc("Use it only if you don't want to generate the code at the standard location.")
