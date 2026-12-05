@@ -12,7 +12,7 @@ This plugin is a lightweight wrapper for [openapi-generator-cli](https://openapi
 - Automatic setup of OpenAPI generation as a project source generator.
 
 Resources:
-  - Command-line documentation: `jeka openapi: --doc` or `jeka -cp=dev.jeka:openapi-plugin:0.11.38-2 openapi: --doc`.
+  - Command-line documentation: `jeka openapi: --doc` or `jeka -cp=dev.jeka:openapi-plugin:0.11.75-0 openapi: --doc`.
   - Source code: [Visit here](jeka-src/dev/jeka/plugins/openapi/OpenapiKBean.java).
   - OpenAPI: [Visit here](https://www.openapis.org/).
   - OpenAPI Generator: [Visit here](https://openapi-generator.tech/docs/usage).
@@ -20,14 +20,14 @@ Resources:
 
 ## Configuration
 
-This plugin requires JeKa 0.11.38 or greater. Tested with JeKa 0.11.75.
+This plugin requires JeKa 0.11.75 or greater. Tested with JeKa 0.11.75.
 
 You can append openapi source generator to your working project, just declaring properties in your *jeka.properties* file, 
 following the below example:
 
 ```properties
 # Import this plugin into JeKa classpath
-jeka.classpath=dev.jeka:openapi-plugin:0.11.38-2
+jeka.classpath=dev.jeka:openapi-plugin:0.11.75-0
 
 # By activating this plugin, project will automatically generate openapi code prior compilation.
 @openapi=on
@@ -135,9 +135,9 @@ See project example [here](sample-prog/jeka-src/SampleProgBuild.java).
 
 ## Changes
 
-- **0.11.38-2**: the generator's tests are no longer written in the generated sources unless asked for (see
-  [Generated tests](#generated-tests)). Before, a `cmdLine` wrote model and api tests, and the Spring generator wrote
-  `OpenApiGeneratorApplicationTests`, which broke the compilation.
+- **0.11.75-0**: requires JeKa 0.11.75 or greater, which it is built with. The generator's tests are no longer written
+  in the generated sources unless asked for (see [Generated tests](#generated-tests)). Before, a `cmdLine` wrote model
+  and api tests, and the Spring generator wrote `OpenApiGeneratorApplicationTests`, which broke the compilation.
   `@openapi.gen.config.<key>.globalProperties.*` now reaches the generator: it was passed as `--global-properties`,
   which the generator rejects.
 
@@ -150,4 +150,6 @@ The plugin code lies in *jeka-src* and so is built using the *base* KBean instea
 
 Just use the [github release mechanism](https://github.com/jeka-dev/openapi-plugin/releases).
 Creating a release consists in creating a tag, that will trigger a build and a publication on Maven Central.
+Versions are `<JeKa version>-<n>`, e.g. `0.11.75-0`: the JeKa version is the one the release is built with
+(`jeka.version`), which is also its lowest compatible JeKa version.
 
