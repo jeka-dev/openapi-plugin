@@ -76,6 +76,10 @@ public final class JkOpenApiSourceGenerator implements JkProjectSourceGenerator 
             cmd.add("--verbose");
         }
         cli.exec(cmd.build());
+
+        // 'modelTests' and 'apiTests' don't cover all tests, e.g. the Spring generator writes
+        // 'OpenApiGeneratorApplicationTests'. The generated sources are compiled as main sources, so remove them.
+        CmdLineSourceGenerator.deleteGeneratedTests(generatedSourceDir);
     }
 
     @Override
