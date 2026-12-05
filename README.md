@@ -12,7 +12,7 @@ This plugin is a lightweight wrapper for [openapi-generator-cli](https://openapi
 - Automatic setup of OpenAPI generation as a project source generator.
 
 Resources:
-  - Command-line documentation: `jeka openapi: --doc` or `jeka -cp=dev.jeka:openapi-plugin:0.11.38-0 openapi: --doc`.
+  - Command-line documentation: `jeka openapi: --doc` or `jeka -cp=dev.jeka:openapi-plugin:0.11.38-1 openapi: --doc`.
   - Source code: [Visit here](jeka-src/dev/jeka/plugins/openapi/OpenapiKBean.java).
   - OpenAPI: [Visit here](https://www.openapis.org/).
   - OpenAPI Generator: [Visit here](https://openapi-generator.tech/docs/usage).
@@ -20,14 +20,14 @@ Resources:
 
 ## Configuration
 
-This plugin requires JeKa 0.11.38 or greater. Tested with JeKa 0.11.71.
+This plugin requires JeKa 0.11.38 or greater. Tested with JeKa 0.11.75.
 
 You can append openapi source generator to your working project, just declaring properties in your *jeka.properties* file, 
 following the below example:
 
 ```properties
 # Import this plugin into JeKa classpath
-jeka.classpath=dev.jeka:openapi-plugin:0.11.38-0
+jeka.classpath=dev.jeka:openapi-plugin:0.11.38-1
 
 # By activating this plugin, project will automatically generate openapi code prior compilation.
 @openapi=on
