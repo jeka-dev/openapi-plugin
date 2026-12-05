@@ -138,6 +138,8 @@ See project example [here](sample-prog/jeka-src/SampleProgBuild.java).
 - **0.11.38-2**: the generator's tests are no longer written in the generated sources unless asked for (see
   [Generated tests](#generated-tests)). Before, a `cmdLine` wrote model and api tests, and the Spring generator wrote
   `OpenApiGeneratorApplicationTests`, which broke the compilation.
+  `@openapi.gen.config.<key>.globalProperties.*` now reaches the generator: it was passed as `--global-properties`,
+  which the generator rejects.
 
 _______________
 ## Contributors

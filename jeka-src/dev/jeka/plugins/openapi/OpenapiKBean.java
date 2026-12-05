@@ -196,7 +196,7 @@ public class OpenapiKBean extends KBean {
         @JkDoc("Specifies mappings between the schema and the new name in the format of schema_a=Cat")
         public final JkMultiValue<String> schemaMappings = JkMultiValue.of(String.class);
 
-        @JkDoc("The values to pass to --global-properties options. Leave an empty value after '=' to skip the '=' value.")
+        @JkDoc("The values to pass to the --global-property option. Leave an empty value after '=' to skip the '=' value.")
         @JkSuggest({
                 "models",
                 "apis",
@@ -265,7 +265,7 @@ public class OpenapiKBean extends KBean {
             add(args, "--type-mappings", typeMappings);
             add(args, "--model-name-mappings", modelNameMappings);
             add(args, "--name-mappings", nameMappings);
-            add(args, "--global-properties", globalProperties);
+            add(args, JkOpenapiGenerateBuilder.GLOBAL_PROPERTY, globalProperties);
             add(args, "--additional-properties", additionalProperties);
             add(args, "--operation-id-name-mappings", operationIdNameMappings);
             add(args, "--parameter-name-mappings", parameterNameMappings);

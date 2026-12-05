@@ -141,6 +141,24 @@ class GeneratedSourcesTest {
         assertGenerated("src/test/java/org/example/client/PetTest.java");
     }
 
+    // 'globalProperties' must reach the generator as '--global-property': 'models' alone generates only the models.
+    @Test
+    void generate_globalProperties_passedToGenerator() throws Exception {
+        writeProperties("""
+                @openapi.gen.config.0.inputSpec=%s
+                @openapi.gen.config.0.generatorName=java
+                @openapi.gen.config.0.generationPackage=org.example.client
+                @openapi.gen.config.0.globalProperties.models=
+                """.formatted(specPath));
+
+        int exitCode = runJeka("openapi:", "generate");
+
+        Assertions.assertEquals(0, exitCode, "Generation failed");
+        assertGenerated("org/example/client/Pet.java");
+        Assertions.assertFalse(Files.exists(generatedDir.resolve("org/example/client/PetsApi.java")),
+                "'models' global property not applied: the api was generated");
+    }
+
     @Test
     void generateSources_programmaticSpringServer_noGeneratedTests() {
         JkProject project = JkProject.of().setBaseDir(baseDir);
