@@ -2,3 +2,5 @@
 ## 2.4.0.RC11 : 0.9.0.RELEASE   (remove this comment and leading '##' to be effective)
 0.11.0-0 : 0.10.49
 0.11.0-1 : 0.11.7
+# JeKa 0.11.77 finds only the KBeans declared in META-INF/jeka-kbeans (jeka-dev/jeka#464)
+0.11.38-1 : 0.11.77
