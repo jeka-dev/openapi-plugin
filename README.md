@@ -12,7 +12,7 @@ This plugin is a lightweight wrapper for [openapi-generator-cli](https://openapi
 - Automatic setup of OpenAPI generation as a project source generator.
 
 Resources:
-  - Command-line documentation: `jeka openapi: --doc` or `jeka -cp=dev.jeka:openapi-plugin:0.11.77-0 openapi: --doc`.
+  - Command-line documentation: `jeka openapi: --doc` or `jeka -cp=dev.jeka:openapi-plugin:0.11.80-0 openapi: --doc`.
   - Source code: [Visit here](jeka-src/dev/jeka/plugins/openapi/OpenapiKBean.java).
   - OpenAPI: [Visit here](https://www.openapis.org/).
   - OpenAPI Generator: [Visit here](https://openapi-generator.tech/docs/usage).
@@ -27,7 +27,7 @@ following the below example:
 
 ```properties
 # Import this plugin into JeKa classpath
-jeka.classpath=dev.jeka:openapi-plugin:0.11.77-0
+jeka.classpath=dev.jeka:openapi-plugin:0.11.80-0
 
 # By activating this plugin, project will automatically generate openapi code prior compilation.
 @openapi=on
@@ -135,6 +135,9 @@ See project example [here](sample-prog/jeka-src/SampleProgBuild.java).
 
 ## Changes
 
+- **0.11.80-0**: requires JeKa 0.11.80 or greater, which it is built with. Its manifest points JeKa to the
+  `breaking_versions.txt` of the `main` branch. The `sample-props` example declares its dependencies in the current
+  `jeka.project.deps` format.
 - **0.11.77-0**: requires JeKa 0.11.77 or greater, which it is built with. Works with JeKa 0.11.77, which finds
   only the KBeans declared in a jar's `META-INF/jeka-kbeans`: `0.11.38-1` and older are not found by it.
   The generator's tests are no longer written in the generated sources unless asked for (see [Generated tests](#generated-tests)). Before, a `cmdLine` wrote model
