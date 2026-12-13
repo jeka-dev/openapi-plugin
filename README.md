@@ -20,7 +20,7 @@ Resources:
 
 ## Configuration
 
-This plugin requires JeKa 0.11.77 or greater. Tested with JeKa 0.11.77.
+This plugin requires JeKa 0.11.80 or greater. Tested with JeKa 0.11.80.
 
 You can append openapi source generator to your working project, just declaring properties in your *jeka.properties* file, 
 following the below example:
